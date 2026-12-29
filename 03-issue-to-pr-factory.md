@@ -46,6 +46,9 @@ It is a common pattern, not an established norm:
 **[inference]** marks my conclusions. Company results are self-reported and measure different things, so they should not be
 ranked against each other. Nothing was installed or tested.
 
+Possible bias: Addy Osmani, the author of **[Factory]** and **[Osmani]**, works on Claude Code at Anthropic, and this file
+was researched and written with Claude.
+
 ## Pipeline
 
 ```text
