@@ -15,7 +15,8 @@ approaches 1–4.
 ## Source and confidence
 
 [7 agent orchestration patterns backed by research](https://www.youtube.com/watch?v=IA6tr2Vq-3s), CS Dojo, 2026-11-30, 14 minutes.
-The speaker, YK, says he is a senior developer relations engineer at Google.
+The speaker is YK Sugi, Senior Developer Relations Engineer at Google Cloud. [All 26 slides](slides/05-agent-orchestration-patterns/)
+are saved in this repository.
 
 - The audio was transcribed locally and the slides were read from the video. Timestamps are approximate.
 - The talk's [citations and prompts page](https://g.dev/ai/patterns) leads to an X post that could not be opened. **The papers below
@@ -25,6 +26,8 @@ The speaker, YK, says he is a senior developer relations engineer at Google.
 Labels: **[talk]** said or shown in the video, **[paper]** from the research, **[inference]** my conclusion.
 
 ## Which pattern to use **[talk, 08:42]**
+
+![Flowchart for choosing a pattern](slides/05-agent-orchestration-patterns/19-choosing-the-right-pattern.png)
 
 | Task | Pattern |
 |---|---|
@@ -39,13 +42,15 @@ He calls these guidelines rather than rules, to be combined freely.
 
 ## The coordination tax **[talk, 00:56]**
 
+![Why more agents can hurt](slides/05-agent-orchestration-patterns/22-why-more-agents-can-hurt.png)
+
 The slide names three costs:
 
 | Cause | Effect shown |
 |---|---|
 | Handoffs through a "middle manager" agent | Instructions get distorted |
-| Several agents editing the same files | -30% (source not found) |
-| Several agents on sequential steps | -39% to -70% |
+| Several agents editing the same files | Edits fail about 30% more often (source not found) |
+| Several agents on sequential steps | Accuracy drops 39% to 70% |
 
 The last range matches [Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296), which compared one agent with four
 multi-agent designs. Results ranged from **+80.8%** on financial analysis that splits into parts to **-70%** on sequential planning.
@@ -55,6 +60,8 @@ It also found that extra agents help less when a single agent is already good at
 
 ### 1. Separate builder and verifier **[talk, 01:44]**
 
+![Builder and verifier flow](slides/05-agent-orchestration-patterns/07-builder-verifier-flow.png)
+
 The main agent writes the change. A **fresh, read-only** subagent gets the diff and reports back. Use it for changes that matter.
 
 **What research adds:** in a small study, [Cross-Context Review](https://arxiv.org/abs/2603.12123), a second review helped only when done in a
@@ -63,12 +70,16 @@ significant. It is a single-author preprint. **[paper]**
 
 ### 2. Split work into parallel lanes **[talk, 02:32]**
 
+![Lanes flow](slides/05-agent-orchestration-patterns/10-lanes-flow.png)
+
 Give each agent its own part, such as `web/`, `api/` and `docs/`; the main agent splits and collects the work.
 
 - **Rule: each lane edits only its own files.**
 - Do not split work where each step depends on the previous one. His example is a house: base, then columns, then roof.
 
 ### 3. Best of N **[talk, 03:45]**
+
+![Best of N flow](slides/05-agent-orchestration-patterns/13-best-of-n-flow.png)
 
 Several agents try the same task separately, for example in git worktrees. A test or eval picks the winner.
 
@@ -80,6 +91,8 @@ Several agents try the same task separately, for example in git worktrees. A tes
 
 ### 4. Council of models **[talk, 05:06]**
 
+![Council of models flow](slides/05-agent-orchestration-patterns/15-council-flow.png)
+
 For design, architecture and other work that tests cannot judge:
 
 1. **Propose:** models from different families work independently.
@@ -89,6 +102,8 @@ For design, architecture and other work that tests cannot judge:
 He supports this mainly with his own experience, including a logo improved over several rounds. No study was named in the talk.
 
 ### 5. Team of specialist reviewers **[talk, 06:57]**
+
+![Specialist reviewers flow](slides/05-agent-orchestration-patterns/18-reviewers-flow.png)
 
 Read-only reviewers work in parallel, **each with a different job**: for example UX, code simplicity, edge cases and security.
 Choose the areas to suit the project. The main agent combines the findings.
@@ -101,6 +116,8 @@ Choose the areas to suit the project. The main agent combines the findings.
 
 ### 6. Pass instructions verbatim **[talk, 09:20–11:03]**
 
+![Verbatim instructions flow](slides/05-agent-orchestration-patterns/24-verbatim-flow.png)
+
 He wanted one agent to manage many threads, because he kept forgetting which was which and sent messages to the wrong one. The
 problem was that the manager agent reworded his requests. His fix: **quote the user's exact words** to each worker, including
 voice messages, with no summarising layers in between.
@@ -108,6 +125,8 @@ voice messages, with no summarising layers in between.
 His diagram also shows one checklist file, `COORDINATOR.md`, where a person sees items marked Done, In progress, Answer or Question.
 
 ### 7. Super Team: the patterns combined **[talk, 11:03]**
+
+![Super Team flow](slides/05-agent-orchestration-patterns/26-super-team-flow.png)
 
 ```text
 lead (passes instructions verbatim)
@@ -172,6 +191,6 @@ For the approach 3 trial, add items 2 and 3 from the start.
 
 ## Open questions
 
-- What is the source for the -30% figure on overlapping edits?
+- What is the source for overlapping edits failing about 30% more often?
 - How much do these results change with current models? Several studies used older ones.
 - Is the full Super Team worth its tokens compared with a builder and one verifier? No one has shown this yet, as far as was found.
